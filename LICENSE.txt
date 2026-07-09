@@ -1,0 +1,42 @@
+ChakataStat End-User License Agreement
+
+Copyright (c) 2026 Edward Amani. All rights reserved.
+
+ChakataStat (the "Software") is proprietary software, made available free of
+charge as a binary distribution through the official releases page at
+https://github.com/Tembocs/chakatastat-releases.
+
+1. License grant. You are granted a personal, non-exclusive, non-transferable,
+   revocable license to download, install, and use the Software, free of
+   charge, for personal or commercial purposes, on devices you own or control.
+
+2. Restrictions. You may NOT:
+   a. redistribute, publish, sell, rent, lease, sublicense, or otherwise make
+      the Software available to third parties (link to the official releases
+      page instead);
+   b. modify, adapt, translate, or create derivative works of the Software;
+   c. reverse engineer, decompile, or disassemble the Software, except to the
+      extent such a restriction is prohibited by applicable law;
+   d. remove or alter any copyright, trademark, or other proprietary notices.
+
+3. Ownership. The Software is licensed, not sold. All rights, title, and
+   interest in and to the Software remain with the copyright holder.
+
+4. Early-access builds. Releases marked "Pre-release" are provided for
+   evaluation and testing and may be unstable or incomplete.
+
+5. No warranty. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+   KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+6. Limitation of liability. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE
+   FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+   CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH
+   THE SOFTWARE OR THE USE OF OR INABILITY TO USE THE SOFTWARE.
+
+7. Termination. This license terminates automatically if you breach any of
+   its terms. Upon termination you must delete all copies of the Software.
+
+8. Third-party components. The Software includes third-party components
+   (fonts, libraries) under their own licenses; their notices are available
+   in the application under Help -> Licenses.
