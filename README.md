@@ -11,7 +11,9 @@ repository to download releases and to report bugs via
 > **Early-access notice:** releases marked *Pre-release* are early builds for
 > volunteer testers. Expect rough edges, and please report anything odd.
 
-## Download & install (Windows)
+## Download & install
+
+### Windows
 
 1. Go to [Releases](../../releases) and download
    `chakatastat-<version>-windows-x64.zip` from the latest release.
@@ -21,13 +23,13 @@ repository to download releases and to report bugs via
    beside it.
 4. Run `chakatastat.exe`.
 
-### "Windows protected your PC" (SmartScreen)
+#### "Windows protected your PC" (SmartScreen)
 
 These builds are not yet code-signed, so Windows SmartScreen will warn the
 first time you run the app. If you downloaded the zip from **this repository's
 Releases page** and the checksum matches, click **More info → Run anyway**.
 
-### Requirements
+#### Requirements
 
 - Windows 10/11, 64-bit (x64).
 - Microsoft Visual C++ Redistributable 2015–2022 (x64). Most systems already
@@ -35,13 +37,47 @@ Releases page** and the checksum matches, click **More info → Run anyway**.
   `vcruntime140.dll`, install it from
   <https://aka.ms/vs/17/release/vc_redist.x64.exe>.
 
+### Linux (.deb)
+
+1. Go to [Releases](../../releases) and download
+   `chakatastat_<version>_amd64.deb` from the latest release.
+2. (Recommended) Verify the download — see [Verifying your download](#verifying-your-download).
+3. Install it:
+
+   ```sh
+   sudo apt install ./chakatastat_<version>_amd64.deb
+   ```
+
+   (`apt install ./<file>` resolves the package's dependencies automatically;
+   a plain `sudo dpkg -i` works too but may need a follow-up
+   `sudo apt --fix-broken install` if a dependency is missing.)
+4. Launch **ChakataStat** from your desktop environment's application menu,
+   or run `chakatastat` from a terminal.
+
+This is a plain `.deb`, not a Snap or Flatpak — no store account or sandboxing
+involved. It installs under `/opt/chakatastat`.
+
+#### Requirements
+
+- A Debian/Ubuntu-based distribution, 64-bit (x64).
+- `libgtk-3-0`, `libblkid1` and `liblzma5` — declared as package dependencies,
+  so `apt install ./<file>` pulls in anything missing automatically.
+
 ## Verifying your download
 
-Every release ships a `SHA256SUMS.txt`. In PowerShell, from your Downloads
-folder:
+Every release ships a `SHA256SUMS.txt` covering every platform's artifact in
+that release.
+
+**Windows** — in PowerShell, from your Downloads folder:
 
 ```powershell
 Get-FileHash .\chakatastat-<version>-windows-x64.zip -Algorithm SHA256
+```
+
+**Linux** — from a terminal, in the download's folder:
+
+```sh
+sha256sum chakatastat_<version>_amd64.deb
 ```
 
 The printed hash must match the one in `SHA256SUMS.txt` for that file. If it
@@ -51,8 +87,8 @@ doesn't, delete the download and fetch it again from this repository only.
 
 Open an [issue](../../issues/new) with:
 
-- ChakataStat version (shown in Help → About, and in the zip name),
-- Windows version,
+- ChakataStat version (shown in Help → About, and in the file name),
+- OS and version (e.g. Windows 11, or `lsb_release -d` on Linux),
 - what you did, what you expected, and what happened (screenshots help).
 
 ## License
