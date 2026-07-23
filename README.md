@@ -5,39 +5,18 @@ Flutter and powered by a native Rust engine.
 
 This repository hosts **binary releases only**. ChakataStat is free to use, but
 it is not open source — the source code lives in a private repository. Use this
-repository to download releases and to report bugs via
+repository to download the Linux `.deb` and to report bugs via
 [Issues](../../issues).
 
-> **Early-access notice:** releases marked *Pre-release* are early builds for
-> volunteer testers. Expect rough edges, and please report anything odd.
+## Where to get ChakataStat
 
-## Download & install
+| Platform | Channel |
+|---|---|
+| **Windows** | [Microsoft Store](https://apps.microsoft.com/detail/9MZNTHP2LF4S) — the only Windows channel; the Store handles signing and updates |
+| **Linux (Snap)** | [Snap Store](https://snapcraft.io/chakatastat) — `snap install chakatastat`; sandboxed, auto-updating |
+| **Linux (.deb)** | [Releases](../../releases) in this repository — a plain, unsandboxed package; verify and update manually |
 
-### Windows
-
-1. Go to [Releases](../../releases) and download
-   `chakatastat-<version>-windows-x64.zip` from the latest release.
-2. (Recommended) Verify the download — see [Verifying your download](#verifying-your-download).
-3. Extract the zip anywhere you like (e.g. `C:\Apps\ChakataStat`). Keep the
-   folder contents together — the `.exe` needs the DLLs and `data\` folder
-   beside it.
-4. Run `chakatastat.exe`.
-
-#### "Windows protected your PC" (SmartScreen)
-
-These builds are not yet code-signed, so Windows SmartScreen will warn the
-first time you run the app. If you downloaded the zip from **this repository's
-Releases page** and the checksum matches, click **More info → Run anyway**.
-
-#### Requirements
-
-- Windows 10/11, 64-bit (x64).
-- Microsoft Visual C++ Redistributable 2015–2022 (x64). Most systems already
-  have it; if the app fails to start complaining about `msvcp140.dll` or
-  `vcruntime140.dll`, install it from
-  <https://aka.ms/vs/17/release/vc_redist.x64.exe>.
-
-### Linux (.deb)
+## Installing the .deb
 
 1. Go to [Releases](../../releases) and download
    `chakatastat_<version>_amd64.deb` from the latest release.
@@ -57,7 +36,7 @@ Releases page** and the checksum matches, click **More info → Run anyway**.
 This is a plain `.deb`, not a Snap or Flatpak — no store account or sandboxing
 involved. It installs under `/opt/chakatastat`.
 
-#### Requirements
+### Requirements
 
 - A Debian/Ubuntu-based distribution, 64-bit (x64).
 - `libgtk-3-0`, `libblkid1` and `liblzma5` — declared as package dependencies,
@@ -65,16 +44,8 @@ involved. It installs under `/opt/chakatastat`.
 
 ## Verifying your download
 
-Every release ships a `SHA256SUMS.txt` covering every platform's artifact in
-that release.
-
-**Windows** — in PowerShell, from your Downloads folder:
-
-```powershell
-Get-FileHash .\chakatastat-<version>-windows-x64.zip -Algorithm SHA256
-```
-
-**Linux** — from a terminal, in the download's folder:
+Every release ships a `SHA256SUMS.txt` covering that release's artifacts.
+From a terminal, in the download's folder:
 
 ```sh
 sha256sum chakatastat_<version>_amd64.deb
@@ -103,52 +74,51 @@ or sell it. See [LICENSE.txt](LICENSE.txt) for the exact terms.
 
 Everything below is for maintainers; users can stop reading here.
 
-### One-time setup
+Windows is **Microsoft Store-only** (the Store signs the MSIX at
+certification; no direct-download Windows artifact is published here — this
+decision is recorded in the source repo's
+`docs/development/store-publishing.md`). macOS remains deferred. So a release
+here carries the **Linux `.deb` only**, alongside `SHA256SUMS.txt`.
 
-- This repository (`chakatastat-releases`) exists on GitHub with Issues
-  enabled; this `README.md`, `publish_release.py`, and an end-user
-  `LICENSE.txt` are committed to it.
-  - **Note:** the private source repo's `LICENSE` is all-rights-reserved and
-    grants no usage rights. `LICENSE.txt` here must be an *end-user* license:
-    free of charge for personal/commercial use, no redistribution, no reverse
-    engineering, no warranty.
+### Prerequisites
+
 - [GitHub CLI](https://cli.github.com/) installed and authenticated
   (`gh auth status`; fix with `gh auth refresh -h github.com`).
-- Python 3.9+ on PATH.
+- The private source repo's release procedure completed through its Linux
+  leg (tests green, version bumped, packages built and smoke-tested) — see
+  `docs/development/packaging-and-release.md` there.
 
 ### Release procedure
 
-1. **In the private source repo** — bump `version:` in `pubspec.yaml`
-   (e.g. `0.5.0+6`), commit, and build + zip:
+1. **In the private source repo** — build the `.deb` and checksums:
 
-   ```powershell
-   dart run tool/cstool.dart build --release
+   ```sh
+   dart run tool/cstool.dart package deb
+   cd dist && sha256sum chakatastat_<version>_amd64.deb > SHA256SUMS.txt
    ```
 
-   Zip the whole bundle `build\windows\x64\runner\Release\` as
-   `chakatastat-<version>-windows-x64.zip` (the packaging script in the source
-   repo does this and drops it in `dist\chakatastat-releases\`).
+2. **Smoke-test the package** — extract it and run the bundled smoke script
+   against the packaged binary (`dpkg-deb -x`, then
+   `--run packaging/smoke_test.cks`), confirming every analysis passes and
+   the report's engine footer shows the new version.
 
-2. **Smoke-test the zip** on a clean machine or fresh folder: extract, run,
-   open a dataset, run one analysis, close.
+3. **Publish** — from the source repo:
 
-3. **In this repository** — copy the zip here (or pass its path) and run:
-
-   ```powershell
-   python publish_release.py chakatastat-0.5.0-windows-x64.zip --notes-file NOTES.md
+   ```sh
+   gh release create v<version> --repo Tembocs/chakatastat-releases \
+     --title "ChakataStat <version>" --notes-file <notes.md> \
+     dist/chakatastat_<version>_amd64.deb dist/SHA256SUMS.txt
    ```
 
-   The script derives the version from the file name, writes
-   `SHA256SUMS.txt`, creates tag `v<version>` with a GitHub Release marked
-   *Pre-release*, and uploads both files. Pass `--stable` once releases
-   graduate from early access. Run with `--help` for all options.
+4. **Verify**: open the release page, download the `.deb` fresh, check its
+   hash against `SHA256SUMS.txt`.
 
-4. **Verify**: open the release page, download the zip fresh, check its hash
-   against `SHA256SUMS.txt`, and confirm the app runs.
+(`publish_release.py` is the retired zip-era publisher, kept only for
+reference — the `gh release create` call above is the whole current flow.)
 
 ### Versioning & channels
 
-- Tags are `v<major>.<minor>.<patch>` matching `pubspec.yaml`'s version
-  (the `+build` suffix is not part of the tag).
-- While in early access, every release is a *Pre-release*. Store releases
-  (MSIX / Microsoft Store) will come later from the same version line.
+- Tags are `v<major>.<minor>.<patch>` matching the source repo's
+  `pubspec.yaml` version (the `+build` suffix is not part of the tag).
+- Releases are stable; the same version ships to the Microsoft Store and the
+  Snap Store from the same source tag.
