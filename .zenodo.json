@@ -1,0 +1,24 @@
+{
+  "title": "ChakataStat",
+  "upload_type": "software",
+  "description": "A desktop application for statistical data analysis: a spreadsheet-style data editor backed by a native, in-house Rust statistics engine, reachable through GUI menus, an editable syntax console, an in-app AI assistant, an MCP server and a headless batch runner. This record is minted automatically from the GitHub Release in Tembocs/chakatastat-releases; the installer (.deb) and its SHA256SUMS.txt are attached to that Release. ChakataStat is free to use but not open source: the archived tarball is the public releases repository, not the application source.",
+  "creators": [
+    {"name": "Amani, Edward"}
+  ],
+  "access_right": "open",
+  "license": "other-closed",
+  "keywords": ["statistics", "data analysis", "biostatistics", "epidemiology", "desktop application", "Flutter", "Rust"],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.22043444",
+      "relation": "continues",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/Tembocs/chakatastat-releases/releases",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    }
+  ]
+}
